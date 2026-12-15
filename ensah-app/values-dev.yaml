@@ -2,7 +2,7 @@ api:
   replicas: 1
   image:
     repository: ghcr.io/ayoubelhilali/ensah-api
-    tag: "93bfe0ce5e01df392be9c2f40890f23ec94c83c8"
+    tag: "a3f7dcfd037b69dbd8f02af3b25697d2452e5048"
   resources:
     requests:
       cpu: 100m
