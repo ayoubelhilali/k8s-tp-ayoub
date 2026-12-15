@@ -33,7 +33,7 @@ jobs:
         with:
           context: ./api
           push: true
-          tags: ghcr.io/<compte-github-en-minuscules>/ensah-api:${{ github.sha }}
+          tags: ghcr.io/ayoubelhilali/ensah-api:${{ github.sha }}
 
       - name: Mettre à jour le tag dans le chart
         run: |
