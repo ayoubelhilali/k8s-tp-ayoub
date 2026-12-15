@@ -1,0 +1,110 @@
+# Valeurs par défaut du chart ensah-app.
+
+# Configuration de l'API
+api:
+  replicas: 1
+  image:
+    repository: ensah/api
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# Configuration du frontend
+frontend:
+  replicas: 1
+  image:
+    repository: nginxinc/nginx-unprivileged
+    tag: alpine
+    pullPolicy: IfNotPresent
+
+# Configuration de PostgreSQL
+postgres:
+  replicas: 1
+  image:
+    repository: postgres
+    tag: "17"
+    pullPolicy: IfNotPresent
+  storage: 1Gi
+
+# Surcharge des noms Kubernetes
+nameOverride: ""
+fullnameOverride: ""
+
+# Compte de service
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+# Annotations et labels des Pods
+podAnnotations: {}
+podLabels: {}
+
+# Sécurité des Pods et conteneurs
+podSecurityContext: {}
+securityContext: {}
+
+# Configuration des Services
+service:
+  type: ClusterIP
+  port: 80
+
+# Ingress classique désactivé
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+# HTTPRoute désactivée par défaut.
+# On configurera la route du TP après le déploiement des Services.
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+    - name: eg
+      sectionName: http
+  hostnames: []
+  rules: []
+
+# Ressources communes éventuelles
+resources: {}
+
+# Probes par défaut
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+# Autoscaling désactivé
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+# Volumes et montages additionnels
+volumes: []
+volumeMounts: []
+
+# Placement des Pods
+nodeSelector: {}
+tolerations: []
+affinity: {}

@@ -1,0 +1,22 @@
+api:
+  replicas: 3
+  image:
+    repository: ghcr.io/ayoubelhilali/ensah-api
+    tag: "1.0"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+frontend:
+  replicas: 3
+  image:
+    repository: nginxinc/nginx-unprivileged
+    tag: alpine
+
+postgres:
+  replicas: 1
+  storage: 5Gi
