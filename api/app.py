@@ -17,7 +17,7 @@ def db():
 
 @app.get("/api/health")
 def health():
-    return "ok"
+    return "ok v2"
 
 
 @app.get("/api/visites")

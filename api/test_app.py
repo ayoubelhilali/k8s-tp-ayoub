@@ -5,4 +5,4 @@ def test_health():
     client = app.test_client()
     response = client.get("/api/health")
     assert response.status_code == 200
-    assert response.data == b"ok"
+    assert response.data == b"ok v2"
